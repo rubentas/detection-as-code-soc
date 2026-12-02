@@ -1,0 +1,29 @@
+title: Regsvr32 Loading Remote Script via scrobj.dll
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d009
+status: experimental
+description: >
+  Detects regsvr32.exe using scrobj.dll together with an /i: URL, the
+  "Squiblydoo" technique that downloads and runs a remote scriptlet through a
+  signed Microsoft binary.
+references:
+  - https://attack.mitre.org/techniques/T1218/010/
+  - https://lolbas-project.github.io/lolbas/Binaries/Regsvr32/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.stealth
+  - attack.t1218.010
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\regsvr32.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'scrobj.dll'
+      - ':http'
+  condition: all of selection_*
+falsepositives:
+  - Very rare; internal tooling that registers scriptlets from a web server
+level: high

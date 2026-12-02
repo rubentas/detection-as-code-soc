@@ -1,0 +1,25 @@
+title: UAC Disabled via EnableLUA Registry Value
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d007
+status: experimental
+description: >
+  Detects EnableLUA being set to 0 under the Policies\System key, which turns
+  off User Account Control and lets processes run elevated without a prompt.
+references:
+  - https://attack.mitre.org/techniques/T1112/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.defense-impairment
+  - attack.persistence
+  - attack.t1112
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: '\Policies\System\EnableLUA'
+    Details: 'DWORD (0x00000000)'
+  condition: selection
+falsepositives:
+  - Legacy software installers or lab images that disable UAC on purpose
+level: high

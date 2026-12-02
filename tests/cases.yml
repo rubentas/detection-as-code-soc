@@ -1,0 +1,58 @@
+# Setiap rule WAJIB punya minimal 1 sampel serangan di must_detect.
+# Path sampel relatif terhadap folder dataset (datasets/attack).
+cases:
+  - rule: rules/windows/defense_impairment/win_susp_eventlog_cleared.yml
+    must_detect:
+      - "Defense Evasion/DE_1102_security_log_cleared.evtx"
+      - "Defense Evasion/DE_104_system_log_cleared.evtx"
+
+  - rule: rules/windows/stealth/win_susp_rundll32_url_dll.yml
+    must_detect:
+      - "Execution/exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx"
+      - "Execution/exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.evtx"
+      - "Lateral Movement/LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx"
+
+  - rule: rules/windows/credential_access/win_susp_lsass_access_sysmon.yml
+    must_detect:
+      - "Credential Access/sysmon_10_lsass_mimikatz_sekurlsa_logonpasswords.evtx"
+      - "Credential Access/sysmon_10_11_lsass_memdump.evtx"
+      - "Credential Access/babyshark_mimikatz_powershell.evtx"
+      - "Credential Access/sysmon_3_10_Invoke-Mimikatz_hosted_Github.evtx"
+      - "Credential Access/sysmon_2x10_lsass_with_different_pid_RtlCreateProcessReflection.evtx"
+      - "Credential Access/sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx"
+      - "Credential Access/tutto_malseclogon.evtx"
+      - "Defense Evasion/DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx"
+
+  - rule: rules/windows/persistence/win_susp_winlogon_shell_registry.yml
+    must_detect:
+      - "Persistence/sysmon_13_1_persistence_via_winlogon_shell.evtx"
+
+  - rule: rules/windows/lateral_movement/win_susp_service_install_cmd_imagepath.yml
+    must_detect:
+      - "Lateral Movement/LM_Remote_Service02_7045.evtx"
+      - "Privilege Escalation/System_7045_namedpipe_privesc.evtx"
+
+  - rule: rules/windows/command_and_control/win_susp_portproxy_registry.yml
+    must_detect:
+      - "Defense Evasion/de_portforward_netsh_rdp_sysmon_13_1.evtx"
+      - "AutomatedTestingTools/panache_sysmon_vs_EDRTestingScript.evtx"
+
+  - rule: rules/windows/defense_impairment/win_susp_uac_disabled_registry.yml
+    must_detect:
+      - "Defense Evasion/DE_UAC_Disabled_Sysmon_12_13.evtx"
+
+  - rule: rules/windows/persistence/win_susp_admin_group_member_added.yml
+    must_detect:
+      - "Persistence/Network_Service_Guest_added_to_admins_4732.evtx"
+
+  - rule: rules/windows/stealth/win_susp_regsvr32_scrobj_remote.yml
+    must_detect:
+      - "Execution/exec_sysmon_lobin_regsvr32_sct.evtx"
+      - "Execution/exec_sysmon_1_7_jscript9_defense_evasion.evtx"
+      - "Persistence/sysmon_1_persist_bitsjob_SetNotifyCmdLine.evtx"
+      - "AutomatedTestingTools/PanacheSysmon_vs_AtomicRedTeam01.evtx"
+      - "AutomatedTestingTools/panache_sysmon_vs_EDRTestingScript.evtx"
+
+  - rule: rules/windows/privilege_escalation/win_susp_sdclt_uac_bypass_registry.yml
+    must_detect:
+      - "Privilege Escalation/Sysmon_13_1_UACBypass_SDCLTBypass.evtx"

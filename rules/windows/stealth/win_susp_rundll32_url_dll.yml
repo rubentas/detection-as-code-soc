@@ -1,0 +1,31 @@
+title: Rundll32 Execution via url.dll or ieframe.dll OpenURL
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d002
+status: experimental
+description: >
+  Detects rundll32.exe invoking OpenURL / FileProtocolHandler exports from
+  url.dll, ieframe.dll or shdocvw.dll, a known LOLBin technique to launch
+  arbitrary files or URLs while hiding behind a signed Microsoft binary.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+  - https://lolbas-project.github.io/lolbas/Binaries/Rundll32/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.stealth
+  - attack.t1218.011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\rundll32.exe'
+  selection_cli:
+    CommandLine|contains:
+      - 'url.dll,OpenURL'
+      - 'url.dll,FileProtocolHandler'
+      - 'ieframe.dll,OpenURL'
+      - 'shdocvw.dll,OpenURL'
+  condition: all of selection_*
+falsepositives:
+  - Legacy applications that open URLs through rundll32 (rare)
+level: medium

@@ -1,0 +1,19 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <EventFiltering>
+    <!-- EID 1: SEMUA proses baru (exclude kosong = catat semuanya) -->
+    <ProcessCreate onmatch="exclude" />
+
+    <!-- EID 10: hanya akses ke LSASS, supaya log tidak meledak -->
+    <ProcessAccess onmatch="include">
+      <TargetImage condition="end with">\lsass.exe</TargetImage>
+    </ProcessAccess>
+
+    <!-- EID 12/13/14: hanya key registry yang dipakai rule  -->
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\Winlogon\</TargetObject>
+      <TargetObject condition="contains">\PortProxy\</TargetObject>
+      <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+    </RegistryEvent>
+  </EventFiltering>
+</Sysmon>

@@ -1,0 +1,24 @@
+title: UAC Bypass via Sdclt IsolatedCommand Registry Value
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d010
+status: experimental
+description: >
+  Detects writing the IsolatedCommand value under the exefile runas handler in
+  a user's classes hive. sdclt.exe reads it when auto-elevating, so a payload
+  placed there runs with high integrity without a UAC prompt.
+references:
+  - https://attack.mitre.org/techniques/T1548/002/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.002
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: '_Classes\exefile\shell\runas\command\IsolatedCommand'
+  condition: selection
+falsepositives:
+  - None expected in normal use
+level: high

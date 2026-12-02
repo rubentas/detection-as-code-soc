@@ -1,0 +1,26 @@
+title: Member Added to Local Administrators Group
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d008
+status: experimental
+description: >
+  Detects Security EID 4732 where a member is added to the built-in
+  Administrators group (SID S-1-5-32-544). Adversaries add accounts to this
+  group to keep privileged access.
+references:
+  - https://attack.mitre.org/techniques/T1098/007/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098.007
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetSid: 'S-1-5-32-544'
+  condition: selection
+falsepositives:
+  - Legitimate administration and software or device provisioning
+level: medium

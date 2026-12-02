@@ -1,0 +1,29 @@
+# Chainsaw-compat: pakai product: windows + Channel, bukan service: security.
+# Mapping Chainsaw membatasi service: security ke provider Security-Auditing,
+# sedangkan EID 1102 ditulis provider Microsoft-Windows-Eventlog.
+title: Windows Event Log Cleared (Security or System)
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d001
+status: experimental
+description: >
+  Detects clearing of the Security (EID 1102) or System (EID 104) event log.
+  Adversaries clear logs to remove traces of their activity.
+references:
+  - https://attack.mitre.org/techniques/T1685/005/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  product: windows
+detection:
+  selection_security:
+    Channel: Security
+    EventID: 1102
+  selection_system:
+    Channel: System
+    EventID: 104
+  condition: 1 of selection_*
+falsepositives:
+  - Authorized administrators clearing logs during maintenance
+level: high

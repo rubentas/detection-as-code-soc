@@ -1,0 +1,32 @@
+title: Winlogon Shell or Userinit Registry Modification
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d004
+status: experimental
+description: >
+  Detects changes to the Winlogon Shell or Userinit registry values, which can
+  be abused to execute a payload every time a user logs on.
+references:
+  - https://attack.mitre.org/techniques/T1547/004/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1547.004
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith:
+      - '\Windows NT\CurrentVersion\Winlogon\Shell'
+      - '\Windows NT\CurrentVersion\Winlogon\Userinit'
+  filter_shell_default:
+    TargetObject|endswith: '\Winlogon\Shell'
+    Details: 'explorer.exe'
+  filter_userinit_default:
+    TargetObject|endswith: '\Winlogon\Userinit'
+    Details: 'C:\Windows\system32\userinit.exe,'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Custom shell replacement in kiosk or thin-client deployments
+level: high

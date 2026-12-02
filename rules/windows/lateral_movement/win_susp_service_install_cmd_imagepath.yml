@@ -1,0 +1,37 @@
+title: Service Installed with Shell or Temp Path in ImagePath
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d005
+status: experimental
+description: >
+  Detects new service installation (System EID 7045) whose ImagePath launches
+  cmd.exe, PowerShell, or %COMSPEC%, or points to a world-writable path. This
+  pattern is typical of PsExec-style remote execution and privilege escalation.
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+  - https://attack.mitre.org/techniques/T1569/002/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.execution
+  - attack.t1543.003
+  - attack.t1569.002
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    Provider_Name: 'Service Control Manager'
+    EventID: 7045
+  susp_imagepath:
+    ImagePath|contains:
+      - 'cmd.exe'
+      - 'powershell'
+      - '%COMSPEC%'
+      - '\ADMIN$\'
+      - '\Temp\'
+      - '\Users\Public\'
+  condition: selection and susp_imagepath
+falsepositives:
+  - Software installers that register services from a temp folder
+level: high

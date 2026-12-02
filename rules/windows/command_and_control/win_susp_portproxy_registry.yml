@@ -1,0 +1,24 @@
+title: Port Forwarding Rule Added via PortProxy Registry Key
+id: 5b2c7d1e-8a43-4f6b-9c1d-2e7a41b0d006
+status: experimental
+description: >
+  Detects creation of a netsh portproxy rule by watching the registry key that
+  stores it, regardless of how netsh was invoked (full or abbreviated syntax).
+  Attackers use port forwarding to tunnel traffic such as RDP via a pivot host.
+references:
+  - https://attack.mitre.org/techniques/T1090/001/
+author: Nama Kamu
+date: 2026-11-27
+tags:
+  - attack.command-and-control
+  - attack.t1090.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains: '\services\PortProxy\v4tov4\tcp\'
+  condition: selection
+falsepositives:
+  - Administrators or VPN/lab software that configures port forwarding on purpose
+level: medium

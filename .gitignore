@@ -1,0 +1,12 @@
+# dataset publik dan binary di-fetch oleh tools/bootstrap.py, jangan di-commit
+datasets/attack/
+chainsaw/
+# cache data ATT&CK (55 MB)
+.cache/
+attack.json
+# environment & cache Python
+.venv/
+__pycache__/
+# output hasil run lokal
+build/
+reports/

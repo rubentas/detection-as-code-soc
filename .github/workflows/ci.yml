@@ -1,0 +1,87 @@
+name: detection-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"   # tiap Senin 03:00 UTC: tangkap regresi akibat update tool atau ATT&CK
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Validate and convert rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install dependencies (hash-locked)
+        run: pip install --require-hashes -r requirements.lock
+
+      - name: Sigma check (syntax, tags, best practice)
+        run: sigma check --fail-on-issues -x d3_fendtag rules/
+
+      - name: ATT&CK tag check (tactic harus cocok dengan teknik)
+        run: python tools/check_tags.py
+
+      - name: Convert to Splunk and Elastic (strict, tanpa -s)
+        run: |
+          mkdir -p build
+          sigma convert -t splunk -p splunk_windows rules/ -o build/splunk.txt
+          sigma convert -t lucene -p ecs_windows rules/ -o build/elastic-lucene.txt
+          rules=$(find rules -name '*.yml' | wc -l)
+          for f in build/splunk.txt build/elastic-lucene.txt; do
+            n=$(grep -c . "$f"); echo "$f: $n/$rules"
+            [ "$n" -eq "$rules" ] || { echo "Jumlah query tidak sama dengan jumlah rule"; exit 1; }
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: converted-queries
+          path: build/
+
+  test:
+    name: Detection tests (Chainsaw)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install dependencies (hash-locked)
+        run: pip install --require-hashes -r requirements.lock
+
+      - name: Bootstrap Chainsaw (SHA256) and dataset (pinned commit)
+        run: python tools/bootstrap.py
+
+      - name: Lint rules with Chainsaw
+        run: ./chainsaw/chainsaw lint --kind sigma rules/
+
+      - name: Check fields exist in Chainsaw mapping
+        run: python tools/check_fields.py
+
+      - name: Run detection tests
+        run: python tools/run_tests.py --chainsaw ./chainsaw/chainsaw
+
+      - name: Build ATT&CK coverage
+        if: always()
+        run: python tools/coverage.py
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: detection-reports
+          path: reports/
