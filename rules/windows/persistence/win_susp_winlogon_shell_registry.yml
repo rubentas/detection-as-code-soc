@@ -6,7 +6,7 @@ description: >
   be abused to execute a payload every time a user logs on.
 references:
   - https://attack.mitre.org/techniques/T1547/004/
-author: Nama Kamu
+author: rubentas
 date: 2026-11-27
 tags:
   - attack.persistence

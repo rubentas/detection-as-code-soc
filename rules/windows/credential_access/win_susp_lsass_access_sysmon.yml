@@ -6,7 +6,7 @@ description: >
   used by credential dumping tools such as Mimikatz and ProcDump.
 references:
   - https://attack.mitre.org/techniques/T1003/001/
-author: Nama Kamu
+author: rubentas
 date: 2026-11-27
 tags:
   - attack.credential-access

@@ -8,7 +8,7 @@ description: >
 references:
   - https://attack.mitre.org/techniques/T1218/011/
   - https://lolbas-project.github.io/lolbas/Binaries/Rundll32/
-author: Nama Kamu
+author: rubentas
 date: 2026-11-27
 tags:
   - attack.stealth

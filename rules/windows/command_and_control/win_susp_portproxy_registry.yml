@@ -7,7 +7,7 @@ description: >
   Attackers use port forwarding to tunnel traffic such as RDP via a pivot host.
 references:
   - https://attack.mitre.org/techniques/T1090/001/
-author: Nama Kamu
+author: rubentas
 date: 2026-11-27
 tags:
   - attack.command-and-control

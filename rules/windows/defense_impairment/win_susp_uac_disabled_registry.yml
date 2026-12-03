@@ -6,7 +6,7 @@ description: >
   off User Account Control and lets processes run elevated without a prompt.
 references:
   - https://attack.mitre.org/techniques/T1112/
-author: Nama Kamu
+author: rubentas
 date: 2026-11-27
 tags:
   - attack.defense-impairment
